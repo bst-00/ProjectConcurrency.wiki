@@ -11,3 +11,8 @@ Lijst van belangrijke termen:
 * Stack: Een plekje in het RAM-geheugen waar de interne operaties van een proces, zoals functies, return addressed, parameters bijgehouden worden
 * Stack pointers: een processregister dat bijhoudt wat de plek is van het laatste item wat toegevoegd is aan de stack
 * Memory pages: Stukken geheugen toegewezen aan het proces
+
+## Processen
+Processen zijn dus de 'actieve' variant van programma's. Een belangrijke eigenschap is dat het niets te maken heeft met het toegekende geheugen van een ander proces. Als één proces crasht, zal het geen invloed hebben op alle andere. 
+Chrome is hier een goed voorbeeld van. Elke tab is een eigen proces. Als één tab crasht, betekent dat niet dat gelijk heel je browser in de bagger loopt. 
+
