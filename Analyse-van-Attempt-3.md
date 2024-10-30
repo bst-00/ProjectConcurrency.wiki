@@ -15,12 +15,12 @@ Je hebt hier drie bestanden:
 
 Dit volgt de logica van meeste C# programma's, waarin Program.cs de plek is waarin alles gebeurt en waar de `main`-functie zich bevindt, en Customer.cs en Clerk.cs zijn bestanden met alleen de gelijknamige classes inclusief hun functies.
 
-## Program.cs
+# Program.cs
 Goed, dit is dus het aanstuurpunt van het hele feest. Er zijn een paar stukken die wij niet mogen aanpassen en een paar stukken die we wel moeten aanpassen. De stukken die we niet mogen aanpassen zijn bepalend voor het verloop van het scenario.
 
 Laten we kijken hoe de class `Program` eruit ziet zoals we die leeg opgeleverd hebben gekregen van de docent
 
-### Eigenschappen van de `Program` class
+## Eigenschappen van de `Program` class
 We zien een paar variabelen om mee te beginnen. Eerst zien we een `public static int n_threads` met de waarde `1000`. Dit is de maximale hoeveelheid threads die aangemaakt kan worden door het programma. Waar die threads precies voor gebruikt worden, zien we later. 
 
 
@@ -38,13 +38,19 @@ Daarna worden nog twee LinkedLists gemaakt, namelijk `public static LinkedList<B
 > Wat precies is een LinkedList? Dat is een lijst die niet gebruik maakt van een index. In plaats daarvan zijn alle elementen in de lijst verbonden aan elkaar, dus het eerste element verwijst naar de volgende, de middelste elementen hebben een verwijzing naar het element ervoor en erna, en het laatste element verwijst alleen naar de vorige. Het voordeel hiervan is dat het aanzienlijk efficiënter is wanneer je continu elementen toevoegt of verwijdert in de lijst, omdat alle elementen niet hoeven worden verschoven zoals met een normale List wel het geval is. Je kunt dus ook niet "Linkedlist[3]" doen bijvoorbeeld, want die index bestaat niet.
 
 
-### Omschrijving `Main` functie
+## Omschrijving `Main` functie
 Het begint met een gezellige print statement die vertelt dat het programma aftrapt. 
 
-Vervolgens roept het de functie `InitLibrary()` aan. 
+Vervolgens roept het de functie `InitLibrary()` aan.
 
 Daarna `InitClerks()`
 
-Daarna `Clerk.initRecords` met als argument `dropoff`. Onthoud, dat is die LinkedList van het type `Book`, de afhaaltafel. 
+Daarna `Clerk.initRecords(dropoff)` met als argument `dropoff`. Onthoud, `dropoff` is die LinkedList van het type `Book`, de afhaaltafel. 
 
-Daarna wordt `dropoff` leeggemaakt, doormiddel van `dropoff.Clear()`. Dit is een beetje gek want als het goed is zit er nog helemaal niks in `dropoff`. 
+Daarna wordt `dropoff` leeggemaakt, doormiddel van `dropoff.Clear()`. 
+
+Daarna komt de functie `StartClerks()`.
+
+En daarna `StartCustomers()`.
+
+De `Main` functie sluit af door te printen hoeveel boeken er nog over zijn in de bibliotheek. Dat zou moeten gebeuren middels `Clerk.checkBookInInventory())`. 
